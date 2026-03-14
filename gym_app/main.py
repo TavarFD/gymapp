@@ -12,6 +12,7 @@ from .ui.rich_ui import app_header, app_footer
 
 
 def main_menu() -> None:
+    # Main command loop for all CLI business actions.
     menu_items = [
         "Check-in a Member",
         "Add Member(s)",
@@ -50,6 +51,7 @@ def main_menu() -> None:
 
 
 def run() -> None:
+    # Bootstrap shared data once before authentication and menu navigation.
     seed_default_data()
     clear_screen()
     # Show a vibrant welcome panel

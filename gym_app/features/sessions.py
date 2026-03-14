@@ -8,6 +8,7 @@ from ..ui import clear_screen, rule, panel, menu_panel, table_from_rows, ask, su
 
 
 def list_sessions() -> None:
+    # Build a report-friendly view with instructor names resolved from IDs.
     if not sessions:
         console.print("[dim]No sessions available.[/]")
         return
@@ -30,6 +31,7 @@ def list_sessions() -> None:
 
 
 def add_or_update_session() -> None:
+    # Router for session admin actions from a single menu entry.
     clear_screen()
     rule("Add / Update Session")
     console.print()
@@ -48,6 +50,7 @@ def add_or_update_session() -> None:
 
 
 def _get_session_input():
+    # Return a validated session payload, or None when the user cancels/exits.
     name = ask("Session name (type 'exit' to stop)", default="").strip()
     if name.lower() == "exit" or not name:
         return None
@@ -70,6 +73,7 @@ def _get_session_input():
 
 
 def _get_instructor_ids():
+    # Keep only instructor IDs that already exist in the registry.
     instructor_ids_raw = ask("Instructor IDs (comma separated) or leave blank", default="")
     if instructor_ids_raw is None:
         instructor_ids_raw = ""
@@ -90,6 +94,7 @@ def add_session() -> None:
     rule("Add Session")
     console.print()
 
+    # Loop supports creating multiple sessions in one pass.
     while True:
         session_data = _get_session_input()
         if not session_data:
@@ -126,6 +131,7 @@ def update_session() -> None:
         error("Session not found.")
         return
 
+    # Edit only provided fields; pressing Enter keeps existing values.
     info = sessions[sid]
     panel("Press Enter to keep existing value.", title="Edit Session", style="dim")
     console.print()
@@ -183,6 +189,7 @@ def add_instructor() -> None:
     panel("Enter instructor details. Type [bold]0[/] at first name to stop.", title="[bold]New Instructor[/]", style="cyan")
     console.print()
 
+    # Loop allows quick entry of multiple instructors.
     while True:
         first_name = ask("First name (type 'exit' to stop)", default="").strip()
         if first_name.lower() == "exit":

@@ -19,6 +19,7 @@ from gym_app.features.reports import (
 
 # --- GUI App ---
 class GymApp(tk.Tk):
+    # Tkinter front-end that operates on the same in-memory data used by CLI features.
     LOGO_FILE = "gymlogo.png"
     LABEL_FIRST_NAME = "First name"
     LABEL_LAST_NAME = "Last name"
@@ -100,6 +101,7 @@ class GymApp(tk.Tk):
         return roots
 
     def _load_logo_bytes(self):
+        # Try package resources first, then filesystem fallbacks for frozen/bundled apps.
         # Most compatible loader across normal runs and many frozen loaders.
         data = pkgutil.get_data("gym_app.assets", self.LOGO_FILE)
         if data:
@@ -150,6 +152,7 @@ class GymApp(tk.Tk):
         return tk_img
 
     def create_login(self):
+        # Initial screen; authentication gates access to the main management menu.
         self.clear_widgets()
         frame = tk.Frame(self, bg="#181a1b", bd=0, highlightthickness=0)
         frame.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
@@ -189,6 +192,7 @@ class GymApp(tk.Tk):
                 messagebox.showwarning("Login Failed", f"Incorrect password. {self.login_attempts} attempts left.")
 
     def create_menu(self):
+        # Primary GUI navigation hub for member, session, instructor, and report workflows.
         self.clear_widgets()
         frame = tk.Frame(self, bg="#181a1b", bd=0, highlightthickness=0)
         frame.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
@@ -600,6 +604,7 @@ class GymApp(tk.Tk):
         done_btn.bind("<Leave>", lambda e: done_btn.config(bg="#23272a", fg="#43cea2"))
 
     def add_update_session_gui(self):
+        # Single form supports both creating new sessions and editing existing ones.
         self.clear_content()
         content = tk.Frame(self, bg="#181a1b")
         content.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
@@ -725,6 +730,7 @@ class GymApp(tk.Tk):
         tree.pack(fill=tk.BOTH, expand=True)
 
     def print_report_gui(self):
+        # Reports are presented as tabbed views so each report type is isolated and readable.
         win = tk.Toplevel(self)
         win.title("Reports")
         win.geometry("900x600")

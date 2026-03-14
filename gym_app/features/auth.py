@@ -4,6 +4,7 @@ from ..ui import console, panel, ask, success, error
 
 def login() -> None:
     from ..ui.rich_ui import app_header, app_footer
+    # Fixed retry budget for password checks before forced shutdown.
     attempts = 3
     while attempts > 0:
         app_header()
@@ -20,6 +21,7 @@ def login() -> None:
             console.print()
             app_footer()
             return
+        # Decrement attempts only when the password is incorrect.
         attempts -= 1
         error("Incorrect password. Try again.")
         console.print()

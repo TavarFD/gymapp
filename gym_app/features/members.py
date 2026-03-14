@@ -7,6 +7,7 @@ from .sessions import list_sessions
 
 
 def find_member(member_id: str):
+    # IDs are normalized to uppercase so lookups stay consistent.
     return members.get(member_id.upper())
 
 
@@ -24,6 +25,7 @@ def check_in_member() -> None:
 
     now = datetime.now()
     visit_record = now.strftime("%Y-%m-%d %H:%M:%S")
+    # Persist each check-in as a timestamp to support attendance history.
     member.setdefault("checkins", []).append(visit_record)
     success(f"Welcome {member['first_name']} {member['last_name']}! 🎉")
     console.print(f"  [muted]Check-in recorded at {visit_record}[/]")
@@ -44,6 +46,7 @@ def register_member_for_sessions(member_id: str) -> None:
     member = members[member_id]
     member.setdefault("sessions_registered", [])
 
+    # Repeatedly accept session IDs until the user enters 0.
     while True:
         session_id = ask("Enter Session ID to register (or 0 to stop)", default="").strip().upper()
         if session_id == "0":
@@ -59,6 +62,7 @@ def register_member_for_sessions(member_id: str) -> None:
 
 
 def add_members() -> None:
+    # Batch entry loop lets staff add multiple members in one visit.
     while True:
         first_name = ask("First name (or 'exit' to stop)", default="").strip()
         if first_name.lower() == "exit":

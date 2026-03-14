@@ -9,6 +9,7 @@ NO_MEMBERS_MESSAGE = "[dim]No members in the system.[/]"
 PANEL_BORDER_STYLE = "panel.border"
 
 def print_reports() -> None:
+    # Report hub: routes each menu choice to the corresponding report generator.
     menu_items = [
         "List all members and total number of members",
         "List all classes and their schedule",
@@ -76,6 +77,7 @@ def report_membership_summary() -> None:
         return
 
     rows = []
+    # Aggregate counts and projected monthly revenue by membership tier.
     for key, info in membership_types.items():
         count = sum(1 for m in members.values() if m["membership_type"] == key)
         total_fees = count * info["monthly_fee"]
@@ -91,6 +93,7 @@ def report_class_registrations() -> None:
         return
 
     for sid, sinfo in sessions.items():
+        # Collect only members currently registered in this class.
         registered_members = [
             m for m in members.values() if sid in m.get("sessions_registered", [])
         ]
@@ -125,6 +128,7 @@ def report_client_fees() -> None:
         return
 
     grand_total = 0.0
+    # Per-client breakdown combines base membership fee and discounted class fees.
     for m in members.values():
         mem_type_key = m["membership_type"]
         mem_info = membership_types[mem_type_key]
